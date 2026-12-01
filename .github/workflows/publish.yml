@@ -1,0 +1,19 @@
+name: Publish IMP 0.1.4
+on:
+  push:
+    branches: [publish/imp-v0.1.4]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Publish verified Windows packages
+        run: |
+          git clone --depth 1 --branch publish/imp-v0.1.4 https://github.com/Jenah-Adreas/IMP-Downloads.git package
+          cd package
+          sha256sum --check windows-packages.sha256
+          gh release upload v0.1.4 IMP-Windows-x64.zip IMP-Windows-x64-app.zip --repo Jenah-Adreas/IMP-Downloads
+          gh release edit v0.1.4 --draft=false --latest --repo Jenah-Adreas/IMP-Downloads
