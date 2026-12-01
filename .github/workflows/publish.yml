@@ -1,7 +1,7 @@
-name: Publish IMP PS2 preview
+name: Publish IMP 0.1.13
 on:
   push:
-    branches: [publish/imp-ps2-preview-1]
+    branches: [publish/imp-v0.1.13]
 permissions:
   contents: write
 jobs:
@@ -10,10 +10,10 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Publish verified Windows preview
+      - name: Publish verified Windows packages
         run: |
-          git clone --depth 1 --branch publish/imp-ps2-preview-1 https://github.com/Jenah-Adreas/IMP-Downloads.git package
+          git clone --depth 1 --branch publish/imp-v0.1.13 https://github.com/Jenah-Adreas/IMP-Downloads.git package
           cd package
           sha256sum --check windows-packages.sha256
-          gh release upload v0.1.13-ps2-preview.1 IMP-PS2-Preview-Windows-x64.zip windows-packages.sha256 --repo Jenah-Adreas/IMP-Downloads
-          gh release edit v0.1.13-ps2-preview.1 --draft=false --prerelease --latest=false --repo Jenah-Adreas/IMP-Downloads
+          gh release upload v0.1.13 IMP-Windows-x64.zip IMP-Windows-x64-app.zip windows-packages.sha256 --repo Jenah-Adreas/IMP-Downloads
+          gh release edit v0.1.13 --draft=false --latest --repo Jenah-Adreas/IMP-Downloads
