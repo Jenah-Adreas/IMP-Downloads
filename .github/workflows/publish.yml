@@ -1,7 +1,7 @@
-name: Publish IMP 0.1.7
+name: Publish IMP 0.1.8
 on:
   push:
-    branches: [publish/imp-v0.1.7]
+    branches: [publish/imp-v0.1.8]
 permissions:
   contents: write
 jobs:
@@ -12,8 +12,8 @@ jobs:
     steps:
       - name: Publish verified Windows packages
         run: |
-          git clone --depth 1 --branch publish/imp-v0.1.7 https://github.com/Jenah-Adreas/IMP-Downloads.git package
+          git clone --depth 1 --branch publish/imp-v0.1.8 https://github.com/Jenah-Adreas/IMP-Downloads.git package
           cd package
           sha256sum --check windows-packages.sha256
-          gh release upload v0.1.7 IMP-Windows-x64.zip IMP-Windows-x64-app.zip --repo Jenah-Adreas/IMP-Downloads
-          gh release edit v0.1.7 --draft=false --latest --repo Jenah-Adreas/IMP-Downloads
+          gh release upload v0.1.8 IMP-Windows-x64.zip IMP-Windows-x64-app.zip --repo Jenah-Adreas/IMP-Downloads
+          gh release edit v0.1.8 --draft=false --latest --repo Jenah-Adreas/IMP-Downloads
