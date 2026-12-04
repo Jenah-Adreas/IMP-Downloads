@@ -1,5 +1,6 @@
 name: Publish IMP 0.1.28
 on:
+  workflow_dispatch:
   push:
     branches: [publish/imp-v0.1.28]
 permissions:
