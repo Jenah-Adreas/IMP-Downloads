@@ -17,5 +17,5 @@ jobs:
           cd package
           sha256sum --check windows-packages.sha256
           gh release view v0.1.29 --repo Jenah-Adreas/IMP-Downloads >/dev/null 2>&1 || gh release create v0.1.29 --draft --title "IMP 0.1.29" --notes-file release-notes.md --repo Jenah-Adreas/IMP-Downloads
-          gh release upload v0.1.29 IMP-Windows-x64.zip IMP-Windows-x64-app.zip windows-packages.sha256 --repo Jenah-Adreas/IMP-Downloads
+          gh release upload v0.1.29 --clobber IMP-Windows-x64.zip IMP-Windows-x64-app.zip windows-packages.sha256 --repo Jenah-Adreas/IMP-Downloads
           gh release edit v0.1.29 --draft=false --latest --repo Jenah-Adreas/IMP-Downloads
