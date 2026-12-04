@@ -1,13 +1,14 @@
-The PS2 game's native window is now the IMP PS2 Player.
+Corrected the IMP PS2 menu display path introduced in 0.1.29.
 
-- Removed the separate IMP frame that the game display followed during dragging, along with its movement queue and positioning hooks.
-- Restored native Windows movement, resizing, minimize and maximize on the game display.
-- Home/Escape opens the existing IMP menu over the game; Resume returns to the game window. Save/load galleries and controller settings remain in that menu.
-- Fullscreen now operates on the game window. FPS toggling remains live without a restart.
-- Startup errors reveal the IMP error screen.
+- Opening the IMP menu now restores an ordinary GPU-rendered window instead of leaving it in constant-alpha layered mode.
+- Requested a fresh repaint on menu open/close transitions.
+- Added menu visibility and position diagnostics to the player log.
+- Added a regression check that stale PCSX2 controller pause/menu shortcuts are replaced by IMP's managed bindings.
 
-Use Exit game in the IMP menu for IMP's managed resume-state flow. Closing the native title bar uses the engine's own shutdown path.
+The native game window remains the player; the custom menu, state gallery, controller settings and FPS controls remain in IMP.
 
-Validated with Windows cross-compilation and portable tests. Actual movement and overlay behavior require a Windows runtime check.
+Windows cross-compilation and portable tests passed. Actual controller and overlay visibility need verification on Windows.
 
-Close any running PS2 player, update IMP, and relaunch the game to use the new player.
+Close the PS2 player before updating IMP, then relaunch the game.
+
+The open IMP menu is stacked above the game, including fullscreen. It relinquishes topmost status when another application becomes active or the game is minimized.
