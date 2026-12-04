@@ -1,11 +1,7 @@
-name: Publish IMP 0.1.30
+name: Publish integrated PS2 engine
 on:
-  workflow_dispatch:
   push:
-    branches: [publish/imp-v0.1.30]
-concurrency:
-  group: publish-imp-v0.1.30
-  cancel-in-progress: false
+    branches: [publish/ps2-engine-2.8.2-imp.1]
 permissions:
   contents: write
 jobs:
@@ -14,11 +10,11 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Publish verified Windows packages
+      - name: Publish verified engine and corresponding source
         run: |
-          git clone --depth 1 --branch publish/imp-v0.1.30 https://github.com/Jenah-Adreas/IMP-Downloads.git package
+          git clone --depth 1 --branch publish/ps2-engine-2.8.2-imp.1 https://github.com/Jenah-Adreas/IMP-Downloads.git package
           cd package
-          sha256sum --check windows-packages.sha256
-          gh release view v0.1.30 --repo Jenah-Adreas/IMP-Downloads >/dev/null 2>&1 || gh release create v0.1.30 --draft --title "IMP 0.1.30" --notes-file release-notes.md --repo Jenah-Adreas/IMP-Downloads
-          gh release upload v0.1.30 --clobber IMP-Windows-x64.zip IMP-Windows-x64-app.zip windows-packages.sha256 --repo Jenah-Adreas/IMP-Downloads
-          gh release edit v0.1.30 --draft=false --latest --repo Jenah-Adreas/IMP-Downloads
+          sha256sum --check engine-archive.sha256
+          gh release view ps2-engine-2.8.2-imp.1 --repo Jenah-Adreas/IMP-Downloads >/dev/null 2>&1 || gh release create ps2-engine-2.8.2-imp.1 --draft --title 'IMP PS2 integrated engine 2.8.2-imp.1' --notes-file engine-notes.md --repo Jenah-Adreas/IMP-Downloads
+          gh release upload ps2-engine-2.8.2-imp.1 --clobber IMP-PS2-integrated-engine-Windows-x64.zip engine-archive.sha256 BUILD-ENGINE.md --repo Jenah-Adreas/IMP-Downloads
+          gh release edit ps2-engine-2.8.2-imp.1 --draft=false --latest=false --repo Jenah-Adreas/IMP-Downloads
