@@ -1,13 +1,9 @@
-PS2 player improvements:
+The PS2 player now has IMP's own retro Game, Display and Controller menu bar in windowed play. Stock PCSX2 menus are hidden. Fullscreen keeps the bar hidden, with Home/Escape providing the in-game menu.
 
-- Restored the native System/Settings/View/Tools/Help menu bar for windowed play. It belongs to the game frame and hides in fullscreen.
-- Added Show/Hide FPS tracker to the Home/Escape menu. The engine counter uses a green tint, changes live without restarting, and retains its setting across launches.
-- Corrected shutdown paths that could explicitly show the hidden library window. Accepted shutdown hides the game surfaces while saves finish and prevents fullscreen restoration.
-- Replaced player window and executable icons with the exact IMP logo configured on Discord.
-- Kept engine updates under IMP rather than the stock PCSX2 updater.
+Controller settings are available from both menus. They open IMP's existing controller desk with device selection, live stick display, remapping and auto-configure. Choose a global PS2 mapping or one for the current game. Save & apply syncs the same mapping back to IMP and applies it to the running engine without restarting. Cancel keeps the previous mapping. Play pauses while the settings dialog is open; fullscreen/pause state is restored when it closes.
 
-Close running PS2 players before updating. IMP will download the matching engine component once, preserving your managed BIOS, memory cards and state files. Configure global launch/controller settings in IMP; native Game Properties exposes the engine's per-game settings.
+Close PS2 players before updating. The matching engine component downloads once; existing BIOS, memory cards and save states are preserved. This does not replace the game with a wrapper window.
 
-Windows compilation and startup/configuration checks are automated. Actual gameplay, dragging and shutdown still require verification on Windows.
+Windows compilation/startup and controller persistence/layout checks are automated. Gameplay, controller Home input and fullscreen dialog behavior still need testing on your Windows device.
 
-Matching GPL-covered engine source, patches and build instructions are supplied with component 2.8.2-imp.2.
+Matching GPL-covered engine source and patches ship with component 2.8.2-imp.3.
