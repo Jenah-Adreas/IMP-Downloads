@@ -1,9 +1,13 @@
-IMP PS2 integrated engine, based on PCSX2 v2.8.2 (fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3).
+IMP PS2 integrated engine 2.8.2-imp.2 (AI-assisted), based on PCSX2 v2.8.2.
 
-This is a component release for IMP 0.1.31, not an IMP application update. The menu is drawn inside the game's render pass, with native engine pause/resume and fullscreen handling. Current menu: Resume, Save/Load state, Fullscreen, Exit. The in-game controller editor and FPS toggle are follow-up work; controller settings configured in IMP still apply.
+- Native windowed System/Settings/View/Tools/Help menus use the engine's supported in-process Qt game frame and hide in fullscreen.
+- Home/Escape menu now includes Show/Hide FPS tracker. It uses live native metrics, a green tint, updates without restarting and persists between launches.
+- Shutdown no longer explicitly shows the hidden library window. Accepted exit hides surfaces while writes finish, cancels fullscreen restoration and keeps library selection hidden during teardown.
+- The exact Discord IMP logo is embedded in the executable, runtime window icon and installed icon.
+- Stock self-updates and library-view actions are hidden in the player. IMP manages verified component upgrades.
 
-The archive includes the engine binary, ThirdPartyLicenses.html, GPL license, the original engine source tar, the IMP integration patch, a narrow upstream FFmpeg compatibility backport, pinned source/dependency information, and the build workflow. See BUILD-ENGINE.md for a rebuild without access to IMP's private application repository. The GPL-covered modified engine source is provided with the binary; the separate IMP Rust application is not linked into this engine.
+The archive includes the GPL license, third-party notices, full original engine source, integration and compatibility patches, source/dependency/icon provenance, and build workflow. BUILD-ENGINE.md explains rebuilding without access to the private IMP application repository. No BIOS or game files are included.
 
-Windows compilation, packaged-file hashes, executable startup and isolated configuration loading passed. Gameplay, controller and dragging verification remain manual. No BIOS or games are included.
+This is a component release, not the IMP application updater target. IMP 0.1.32 installs this version side by side with earlier engines while keeping the saved-data folder. Global launch/controller settings remain managed by IMP; native Game Properties exposes engine per-game settings.
 
-The archive's Start-Prototype.ps1 is an optional isolated test launcher. IMP 0.1.31 launches the integrated engine automatically using the user's existing managed PS2 data instead.
+Windows engine build and packaged startup/configuration checks passed. Gameplay and GPU/window interaction still require runtime verification on Windows.
