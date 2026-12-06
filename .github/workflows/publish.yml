@@ -1,10 +1,10 @@
-name: Publish IMP 0.1.31
+name: Publish IMP 0.1.32
 on:
   workflow_dispatch:
   push:
-    branches: [publish/imp-v0.1.31]
+    branches: [publish/imp-v0.1.32]
 concurrency:
-  group: publish-imp-v0.1.31
+  group: publish-imp-v0.1.32
   cancel-in-progress: false
 permissions:
   contents: write
@@ -16,9 +16,9 @@ jobs:
     steps:
       - name: Publish verified Windows packages
         run: |
-          git clone --depth 1 --branch publish/imp-v0.1.31 https://github.com/Jenah-Adreas/IMP-Downloads.git package
+          git clone --depth 1 --branch publish/imp-v0.1.32 https://github.com/Jenah-Adreas/IMP-Downloads.git package
           cd package
           sha256sum --check windows-packages.sha256
-          gh release view v0.1.31 --repo Jenah-Adreas/IMP-Downloads >/dev/null 2>&1 || gh release create v0.1.31 --draft --title "IMP 0.1.31" --notes-file release-notes.md --repo Jenah-Adreas/IMP-Downloads
-          gh release upload v0.1.31 --clobber IMP-Windows-x64.zip IMP-Windows-x64-app.zip windows-packages.sha256 --repo Jenah-Adreas/IMP-Downloads
-          gh release edit v0.1.31 --draft=false --latest --repo Jenah-Adreas/IMP-Downloads
+          gh release view v0.1.32 --repo Jenah-Adreas/IMP-Downloads >/dev/null 2>&1 || gh release create v0.1.32 --draft --title "IMP 0.1.32" --notes-file release-notes.md --repo Jenah-Adreas/IMP-Downloads
+          gh release upload v0.1.32 --clobber IMP-Windows-x64.zip IMP-Windows-x64-app.zip windows-packages.sha256 --repo Jenah-Adreas/IMP-Downloads
+          gh release edit v0.1.32 --draft=false --latest --repo Jenah-Adreas/IMP-Downloads
