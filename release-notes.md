@@ -1,7 +1,12 @@
-IMP 0.1.38 restores the official update feed. The previous build omitted an optional build setting; the app now defaults to Jenah-Adreas/IMP-Downloads and validates explicit overrides.
+IMP 0.1.39 improves the fullscreen Cassette System library.
 
-If your installed copy says it has no configured update repository, download the full IMP-Windows-x64.zip, close IMP, extract it, and run Install IMP.ps1 once. Existing library and settings data are retained. Future releases can be installed with Check for updates.
+- Collections opens a controller-navigable game card grid.
+- Fixes Search immediately closing after clicking its rail button.
+- Adds a colored artwork backdrop behind the hero and shelf, tighter thicker focus borders, and a subtle selected-card artwork glow.
+- Adds two-line card titles with an ellipsis and a high-contrast green cursor.
+- Adds short move, select and back sounds.
+- Improves installer guidance when launched from the existing installation or when its installation marker is missing.
 
-This build also includes the completed Cassette profile work: a top-right profile entry, Overview/Library/Screenshots tabs, direct controller focus and scrolling, controller text entry, image browsing, and compact-layout corrections. It retains PS2 engine 2.8.2-imp.5.
+Includes the previous profile redesign and default official update feed. The integrated PS2 engine remains 2.8.2-imp.5.
 
-AI-assisted. Before publication, Windows CI executes the actual packaged app against the public update feed, including its update-offer parsing path, and verifies the embedded PS2 player and package checksums. Actual controller behavior still needs Windows device verification.
+Close IMP before manually replacing files. Extract the full ZIP to a separate folder; do not run the installer from inside the existing installation. If the installer reports a missing installation marker, launch IMP.exe directly from the extracted folder. Existing library and settings remain in AppData.
