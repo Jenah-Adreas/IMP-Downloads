@@ -1,4 +1,6 @@
-IMP 0.1.37 for Windows x64
+IMP 0.1.38 for Windows x64
 
-Install through IMP’s Check for updates option, or download the Windows package from the release.
-See release-notes.md for changes.
+This release fixes missing update-feed configuration in the previous build.
+Close IMP, extract the full IMP-Windows-x64.zip package, and run Install IMP.ps1
+once. The installer retains the library and settings stored in your user data.
+Later updates can use Check for updates again.

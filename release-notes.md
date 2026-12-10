@@ -1,11 +1,7 @@
-IMP 0.1.37 rebuilds the fullscreen library around the selected Cassette System design: layered olive framing, a slanted IMP wordmark, bundled retro display fonts, orange game labels, mint navigation, and framed artwork cards and footer.
+IMP 0.1.38 restores the official update feed. The previous build omitted an optional build setting; the app now defaults to Jenah-Adreas/IMP-Downloads and validates explicit overrides.
 
-- Continue, All games, Installed and Favorites are available in the navigation rail.
-- Game panels group the title, store, last-played information and Play action.
-- Fullscreen now shares native XInput/SDL discovery with the controller editor, follows the active device, and uses Windows foreground ownership to handle viewport focus.
-- The header shows controller status; connection/focus diagnostics are available in data/logs/fullscreen-input.log.
-- Search and system menus use clearer framing, action descriptions and Back hints.
+If your installed copy says it has no configured update repository, download the full IMP-Windows-x64.zip, close IMP, extract it, and run Install IMP.ps1 once. Existing library and settings data are retained. Future releases can be installed with Check for updates.
 
-Includes the PS2 player and retains the verified 2.8.2-imp.5 engine. Physical controller behavior still needs testing on the user's Windows system.
+This build also includes the completed Cassette profile work: a top-right profile entry, Overview/Library/Screenshots tabs, direct controller focus and scrolling, controller text entry, image browsing, and compact-layout corrections. It retains PS2 engine 2.8.2-imp.5.
 
-AI-assisted development. Layout/input checks, Windows compilation, shipping-player launch checks and embedded-player package verification completed before publication.
+AI-assisted. Before publication, Windows CI executes the actual packaged app against the public update feed, including its update-offer parsing path, and verifies the embedded PS2 player and package checksums. Actual controller behavior still needs Windows device verification.

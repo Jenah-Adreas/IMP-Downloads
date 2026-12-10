@@ -1,14 +1,33 @@
-name: Publish IMP 0.1.37
+name: Publish IMP 0.1.38
 on:
   push:
-    branches: [publish/imp-v0.1.37]
+    branches: [publish/imp-v0.1.38]
 concurrency:
-  group: publish-imp-v0.1.37
+  group: publish-imp-v0.1.38
   cancel-in-progress: false
 permissions:
   contents: write
 jobs:
+  verify_windows:
+    runs-on: windows-2022
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the shipping PS2 player launches correctly
+        shell: pwsh
+        run: ./verify-player.ps1
+      - name: Verify the packaged app can read the official update feed
+        shell: pwsh
+        run: ./verify-update-feed.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: IMP-0.1.38-update-feed-check
+          path: update-feed-result.json
   publish:
+    needs: verify_windows
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
@@ -24,12 +43,12 @@ jobs:
       - name: Publish verified update
         run: |
           set -eu
-          gh release view v0.1.37 --repo Jenah-Adreas/IMP-Downloads >/dev/null 2>&1 || gh release create v0.1.37 --draft --target publish/imp-v0.1.37 --title "IMP 0.1.37" --notes-file release-notes.md --repo Jenah-Adreas/IMP-Downloads
-          gh release upload v0.1.37 --clobber IMP-Windows-x64.zip IMP-Windows-x64-app.zip windows-packages.sha256 --repo Jenah-Adreas/IMP-Downloads
-          gh release edit v0.1.37 --draft=false --latest --repo Jenah-Adreas/IMP-Downloads
-          test "$(gh api repos/Jenah-Adreas/IMP-Downloads/releases/latest --jq .tag_name)" = v0.1.37
-          gh release view v0.1.37 --repo Jenah-Adreas/IMP-Downloads --json url,tagName,assets > release-result.json
+          gh release view v0.1.38 --repo Jenah-Adreas/IMP-Downloads >/dev/null 2>&1 || gh release create v0.1.38 --draft --target publish/imp-v0.1.38 --title "IMP 0.1.38" --notes-file release-notes.md --repo Jenah-Adreas/IMP-Downloads
+          gh release upload v0.1.38 --clobber IMP-Windows-x64.zip IMP-Windows-x64-app.zip windows-packages.sha256 --repo Jenah-Adreas/IMP-Downloads
+          gh release edit v0.1.38 --draft=false --latest --repo Jenah-Adreas/IMP-Downloads
+          test "$(gh api repos/Jenah-Adreas/IMP-Downloads/releases/latest --jq .tag_name)" = v0.1.38
+          gh release view v0.1.38 --repo Jenah-Adreas/IMP-Downloads --json url,tagName,assets > release-result.json
       - uses: actions/upload-artifact@v4
         with:
-          name: IMP-0.1.37-publish-verification
+          name: IMP-0.1.38-publish-verification
           path: release-result.json
