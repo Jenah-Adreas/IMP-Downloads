@@ -1,37 +1,16 @@
-name: Publish IMP 0.1.35
+name: Withdraw incomplete IMP 0.1.35
 on:
-  workflow_dispatch:
   push:
     branches: [publish/imp-v0.1.35]
-concurrency:
-  group: publish-imp-v0.1.35
-  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
-  publish:
+  withdraw:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Publish verified Windows packages
+      - name: Withdraw incomplete app package
         run: |
-          git clone --depth 1 --branch publish/imp-v0.1.35 https://github.com/Jenah-Adreas/IMP-Downloads.git package
-          cd package
-          sha256sum --check windows-packages.sha256
-          sha256sum --check engine.sha256
-          gh release view ps2-engine-2.8.2-imp.5 --repo Jenah-Adreas/IMP-Downloads >/dev/null 2>&1 || gh release create ps2-engine-2.8.2-imp.5 --draft --target publish/imp-v0.1.35 --title "IMP PS2 engine 2.8.2-imp.5" --notes "IMP player branding and Guide/Home input fixes. Source, integration patches, build workflow and GPL notices are included in the archive. AI-assisted." --repo Jenah-Adreas/IMP-Downloads
-          gh release upload ps2-engine-2.8.2-imp.5 --clobber IMP-PS2-integrated-engine-Windows-x64.zip engine.sha256 --repo Jenah-Adreas/IMP-Downloads
-          gh release edit ps2-engine-2.8.2-imp.5 --draft=false --latest=false --repo Jenah-Adreas/IMP-Downloads
-          gh release view v0.1.35 --repo Jenah-Adreas/IMP-Downloads >/dev/null 2>&1 || gh release create v0.1.35 --draft --target publish/imp-v0.1.35 --title "IMP 0.1.35" --notes-file release-notes.md --repo Jenah-Adreas/IMP-Downloads
-          gh release upload v0.1.35 --clobber IMP-Windows-x64.zip IMP-Windows-x64-app.zip windows-packages.sha256 --repo Jenah-Adreas/IMP-Downloads
-          gh release edit v0.1.35 --draft=false --latest --repo Jenah-Adreas/IMP-Downloads
-          test "$(gh api repos/Jenah-Adreas/IMP-Downloads/releases/latest --jq .tag_name)" = v0.1.35
-          gh release view v0.1.35 --repo Jenah-Adreas/IMP-Downloads --json url,tagName,assets > release-result.json
-          gh release view ps2-engine-2.8.2-imp.5 --repo Jenah-Adreas/IMP-Downloads --json url,tagName,assets > engine-result.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: IMP-0.1.35-publish-verification
-          path: |
-            package/release-result.json
-            package/engine-result.json
+          gh release edit v0.1.35 --draft=true --latest=false --repo Jenah-Adreas/IMP-Downloads
+          gh release edit v0.1.34 --latest --repo Jenah-Adreas/IMP-Downloads
