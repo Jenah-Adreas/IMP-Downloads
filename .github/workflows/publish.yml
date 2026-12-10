@@ -1,9 +1,9 @@
-name: Publish IMP 0.1.36
+name: Publish IMP 0.1.37
 on:
   push:
-    branches: [publish/imp-v0.1.36]
+    branches: [publish/imp-v0.1.37]
 concurrency:
-  group: publish-imp-v0.1.36
+  group: publish-imp-v0.1.37
   cancel-in-progress: false
 permissions:
   contents: write
@@ -24,12 +24,12 @@ jobs:
       - name: Publish verified update
         run: |
           set -eu
-          gh release view v0.1.36 --repo Jenah-Adreas/IMP-Downloads >/dev/null 2>&1 || gh release create v0.1.36 --draft --target publish/imp-v0.1.36 --title "IMP 0.1.36" --notes-file release-notes.md --repo Jenah-Adreas/IMP-Downloads
-          gh release upload v0.1.36 --clobber IMP-Windows-x64.zip IMP-Windows-x64-app.zip windows-packages.sha256 --repo Jenah-Adreas/IMP-Downloads
-          gh release edit v0.1.36 --draft=false --latest --repo Jenah-Adreas/IMP-Downloads
-          test "$(gh api repos/Jenah-Adreas/IMP-Downloads/releases/latest --jq .tag_name)" = v0.1.36
-          gh release view v0.1.36 --repo Jenah-Adreas/IMP-Downloads --json url,tagName,assets > release-result.json
+          gh release view v0.1.37 --repo Jenah-Adreas/IMP-Downloads >/dev/null 2>&1 || gh release create v0.1.37 --draft --target publish/imp-v0.1.37 --title "IMP 0.1.37" --notes-file release-notes.md --repo Jenah-Adreas/IMP-Downloads
+          gh release upload v0.1.37 --clobber IMP-Windows-x64.zip IMP-Windows-x64-app.zip windows-packages.sha256 --repo Jenah-Adreas/IMP-Downloads
+          gh release edit v0.1.37 --draft=false --latest --repo Jenah-Adreas/IMP-Downloads
+          test "$(gh api repos/Jenah-Adreas/IMP-Downloads/releases/latest --jq .tag_name)" = v0.1.37
+          gh release view v0.1.37 --repo Jenah-Adreas/IMP-Downloads --json url,tagName,assets > release-result.json
       - uses: actions/upload-artifact@v4
         with:
-          name: IMP-0.1.36-publish-verification
+          name: IMP-0.1.37-publish-verification
           path: release-result.json

@@ -1,12 +1,11 @@
-IMP 0.1.36 adds the Cassette System fullscreen library: graphite and olive panels, cream text, mint focus highlights, full-color artwork, a selected-game hero, and a smoothly scrolling game shelf.
+IMP 0.1.37 rebuilds the fullscreen library around the selected Cassette System design: layered olive framing, a slanted IMP wordmark, bundled retro display fonts, orange game labels, mint navigation, and framed artwork cards and footer.
 
-- Follow the active XInput controller in console mode rather than always taking the first connected slot.
-- Keep controller navigation in the in-game controller desk; desktop extension settings retain input testing and remapping without controller-driven navigation.
-- Improve controller binding navigation, dropdown focus, Back behavior, and background capture protection.
-- Update the PS2 engine to 2.8.2-imp.5 with Guide/Home event handling, device routing fixes, and IMP player taskbar branding.
+- Continue, All games, Installed and Favorites are available in the navigation rail.
+- Game panels group the title, store, last-played information and Play action.
+- Fullscreen now shares native XInput/SDL discovery with the controller editor, follows the active device, and uses Windows foreground ownership to handle viewport focus.
+- The header shows controller status; connection/focus diagnostics are available in data/logs/fullscreen-input.log.
+- Search and system menus use clearer framing, action descriptions and Back hints.
 
-Existing libraries, BIOS selections, memory cards and save data are preserved. The PS2 component needs its one-time engine update for the new engine fixes. Search, profile and settings use the new fullscreen palette; their further layout redesign remains separate.
+Includes the PS2 player and retains the verified 2.8.2-imp.5 engine. Physical controller behavior still needs testing on the user's Windows system.
 
-AI-assisted development. Automated shared UI/input checks, Windows compilation, engine startup and shipping-bridge launch checks were completed before publication. Physical controller behavior and frame pacing still require device verification.
-
-This release includes the embedded PS2 player and supersedes the withdrawn 0.1.35 package.
+AI-assisted development. Layout/input checks, Windows compilation, shipping-player launch checks and embedded-player package verification completed before publication.
