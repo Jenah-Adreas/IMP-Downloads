@@ -1,16 +1,35 @@
-name: Withdraw incomplete IMP 0.1.35
+name: Publish IMP 0.1.36
 on:
   push:
-    branches: [publish/imp-v0.1.35]
+    branches: [publish/imp-v0.1.36]
+concurrency:
+  group: publish-imp-v0.1.36
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
-  withdraw:
+  publish:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Withdraw incomplete app package
+      - uses: actions/checkout@v4
+      - name: Verify app archives and embedded PS2 player
         run: |
-          gh release edit v0.1.35 --draft=true --latest=false --repo Jenah-Adreas/IMP-Downloads
-          gh release edit v0.1.34 --latest --repo Jenah-Adreas/IMP-Downloads
+          set -eu
+          sha256sum --check windows-packages.sha256
+          sha256sum --check embedded-player.sha256
+          python3 verify-embedded-player.py
+          gh release view ps2-engine-2.8.2-imp.5 --repo Jenah-Adreas/IMP-Downloads >/dev/null
+      - name: Publish verified update
+        run: |
+          set -eu
+          gh release view v0.1.36 --repo Jenah-Adreas/IMP-Downloads >/dev/null 2>&1 || gh release create v0.1.36 --draft --target publish/imp-v0.1.36 --title "IMP 0.1.36" --notes-file release-notes.md --repo Jenah-Adreas/IMP-Downloads
+          gh release upload v0.1.36 --clobber IMP-Windows-x64.zip IMP-Windows-x64-app.zip windows-packages.sha256 --repo Jenah-Adreas/IMP-Downloads
+          gh release edit v0.1.36 --draft=false --latest --repo Jenah-Adreas/IMP-Downloads
+          test "$(gh api repos/Jenah-Adreas/IMP-Downloads/releases/latest --jq .tag_name)" = v0.1.36
+          gh release view v0.1.36 --repo Jenah-Adreas/IMP-Downloads --json url,tagName,assets > release-result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IMP-0.1.36-publish-verification
+          path: release-result.json
