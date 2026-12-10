@@ -1,13 +1,10 @@
-Controller desk polish:
+IMP 0.1.35 adds the Cassette System fullscreen library: graphite and olive panels, cream text, mint focus highlights, full-color artwork, a selected-game hero, and a smoothly scrolling game shelf.
 
-- Navigate with the D-pad or left stick, select with A, go back with B, clear a focused binding with X, and save/apply with Start. Focus is visible and follows controls into view while scrolling.
-- Device selection, global/per-game mapping choice, deadzone adjustment, remapping and Save/Cancel support controller input. Left/right adjusts a focused deadzone value. Mouse and keyboard can take over normally.
-- "Edit all 24 bindings" now has Back controls at both ends. B/Escape returns to the controller overview without losing edits; it closes/cancels the desk only from the overview. During remapping, B and Start remain assignable; Escape/Home cancels capture.
-- Buttons held when opening the desk or returning focus must be released before activating controls.
-- On Windows, opening controller settings no longer forces the game out of fullscreen and back. The desk uses normal owned-window behavior over the native game window. The game pauses while settings are open and retains its previous pause state afterward.
+- Follow the active XInput controller in console mode rather than always taking the first connected slot.
+- Keep controller navigation in the in-game controller desk; desktop extension settings retain input testing and remapping without controller-driven navigation.
+- Improve controller binding navigation, dropdown focus, Back behavior, and background capture protection.
+- Update the PS2 engine to 2.8.2-imp.5 with Guide/Home event handling, device routing fixes, and IMP player taskbar branding.
 
-Close PS2 players before updating. IMP downloads the matching engine component once. BIOS, memory cards, save states and existing mappings are retained. Controller changes still sync to IMP and apply without restarting the game.
+Existing libraries, BIOS selections, memory cards and save data are preserved. The PS2 component needs its one-time engine update for the new engine fixes. Search, profile and settings use the new fullscreen palette; their further layout redesign remains separate.
 
-Controller behavior/layout checks and Windows build/startup checks are automated. Real controller navigation, window ownership and exclusive-fullscreen behavior still need testing on your Windows device.
-
-Matching GPL-covered engine source and patches ship with component 2.8.2-imp.4.
+AI-assisted development. Automated shared UI/input checks, Windows compilation, engine startup and shipping-bridge launch checks were completed before publication. Physical controller behavior and frame pacing still require device verification.
