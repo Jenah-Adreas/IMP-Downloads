@@ -1,11 +1,12 @@
-IMP 0.1.43 refines fullscreen Home and Library to match the Afterglow design.
+IMP 0.1.44 brings the Home reference refinements, hover feedback and CRT background texture.
 
-- Continue artwork fills the entire rounded card, with the title, Play button, last played and playtime over a translucent fade.
-- Recent-game cards use edge-to-edge rounded artwork and text overlays, without inset square images.
-- The recent shelf omits the Continue game and includes View all, opening the Recent library view.
-- Improved Home proportions, right-side tile alignment, Captures subtitle, header separators and section divider.
-- Library uses smaller portrait cards, targeting six covers across at 1080p, with rounded clipping and better spacing below its controls.
+- Fine phosphor-green monitor stripes are visible on the dark fullscreen background, while the existing scanline pass stays subtle over artwork. Reduced effects removes both passes.
+- Wider Home margins, more spacious logo/navigation header, a larger main title and Play button, and brighter Continue metadata.
+- Four complete recent-game cards fit across the Home shelf.
+- Soft phosphor outlines replace the layered selection rings; Play has its own glow.
+- Mouse hover gives tracked controls a green outline, glow and pointing cursor.
+- Recent cards grow slightly on hover or controller selection, then shrink back, with reserved space keeping neighbors stationary. Reduced effects keeps immediate size feedback.
 
-Verified with 56 Windows UI/input checks and production render reviews at 1920×1080, 1280×720 and 960×540. Packaged updater, installer and embedded-player checks run before publication.
+Windows UI/input checks include a pointer regression covering card growth, stable neighbor placement, shrink-back and no activation on hover. Home is reviewed at 1920×1080, 1280×720 and 960×540. Packaged updater, installer and player checks run before publication.
 
 Update from IMP, or extract the full ZIP and run Install IMP.ps1. User data is preserved. The integrated PS2 engine remains 2.8.2-imp.5.
