@@ -1,15 +1,12 @@
-IMP 0.1.45 improves fullscreen motion, responsiveness and everyday workflows.
+IMP 0.1.46 refines fullscreen navigation and input handoff.
 
-- Short, interruptible page transitions, animated tab indicator, steadier focus outlines, smoother controller scrolling and clearer press feedback. Reduced effects uses immediate feedback.
-- Library renders visible and nearby rows rather than the entire collection. Nearby artwork is prefetched and Home availability checks are cached outside normal render frames.
-- Artwork launch presentation appears before OS launch, with cancellation before dispatch, retry on failure and selection/focus/scroll restoration after play.
-- Saved Library sorting and filters for installation, source, platform, available genre metadata, playtime, favorites and collection.
-- Quiet success/error cues and visible operation notices.
-- Screenshot Fit, zoom, mouse drag and right-stick pan; set a capture as game wallpaper or a custom profile showcase.
-- Screenshot confirmation offers album-only removal or deletion of an unused IMP-managed copy. Referenced artwork and original imported images are protected.
+- Library controller navigation follows actual game rows. Up reaches Sort / Filter only after the first row, even during fast scrolling. Short final rows and side edges stay inside the grid.
+- Cover artwork fills its rounded frame with a centered crop, removing layout gaps above and below mismatched source images.
+- Keyboard navigation keeps its selection highlight and keyboard prompts while hiding the pointer. Real mouse movement restores mouse control; duplicate pointer-position events do not steal focus.
+- Moving between mouse and controller continues from the hovered control. An idle or held controller does not keep repeating commands after mouse/keyboard takes control.
+- Analog navigation uses engage/release hysteresis and diagonal axis bias, keeping the initial delay and steady held repeat without thumb jitter restarting movement. D-pad release does not engage stick drift.
+- Search, filters and the side menu preserve the exact underlying Library selection and scroll position. Background navigation is disabled while overlays are open.
 
-70 Windows UI/input/regression tests and installer recovery passed, including a 1,000-game navigation test. Packaged updater, installer and embedded-player checks run before publication. Actual GPU frame pacing, physical controller feel and real-game focus handoff still need hands-on validation.
+76 Windows UI/input/regression checks and installer recovery passed before packaging. Home, Library, Activity, Profile, Search, quick menu and capture layouts are reviewed at couch and compact sizes. Packaged updater, installer and embedded-player checks run before publication. Physical-controller latency and real-game focus handoff still need hands-on Windows validation.
 
-This release does not add an in-game overlay or extend the Home quick menu. User data is preserved. The PS2 engine remains 2.8.2-imp.5.
-
-Update from IMP, or extract the full ZIP and run Install IMP.ps1.
+Update from IMP, or extract the full ZIP and run Install IMP.ps1. The PS2 engine remains 2.8.2-imp.5.
