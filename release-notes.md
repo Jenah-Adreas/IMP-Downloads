@@ -1,12 +1,15 @@
-IMP 0.1.44 brings the Home reference refinements, hover feedback and CRT background texture.
+IMP 0.1.45 improves fullscreen motion, responsiveness and everyday workflows.
 
-- Fine phosphor-green monitor stripes are visible on the dark fullscreen background, while the existing scanline pass stays subtle over artwork. Reduced effects removes both passes.
-- Wider Home margins, more spacious logo/navigation header, a larger main title and Play button, and brighter Continue metadata.
-- Four complete recent-game cards fit across the Home shelf.
-- Soft phosphor outlines replace the layered selection rings; Play has its own glow.
-- Mouse hover gives tracked controls a green outline, glow and pointing cursor.
-- Recent cards grow slightly on hover or controller selection, then shrink back, with reserved space keeping neighbors stationary. Reduced effects keeps immediate size feedback.
+- Short, interruptible page transitions, animated tab indicator, steadier focus outlines, smoother controller scrolling and clearer press feedback. Reduced effects uses immediate feedback.
+- Library renders visible and nearby rows rather than the entire collection. Nearby artwork is prefetched and Home availability checks are cached outside normal render frames.
+- Artwork launch presentation appears before OS launch, with cancellation before dispatch, retry on failure and selection/focus/scroll restoration after play.
+- Saved Library sorting and filters for installation, source, platform, available genre metadata, playtime, favorites and collection.
+- Quiet success/error cues and visible operation notices.
+- Screenshot Fit, zoom, mouse drag and right-stick pan; set a capture as game wallpaper or a custom profile showcase.
+- Screenshot confirmation offers album-only removal or deletion of an unused IMP-managed copy. Referenced artwork and original imported images are protected.
 
-Windows UI/input checks include a pointer regression covering card growth, stable neighbor placement, shrink-back and no activation on hover. Home is reviewed at 1920×1080, 1280×720 and 960×540. Packaged updater, installer and player checks run before publication.
+70 Windows UI/input/regression tests and installer recovery passed, including a 1,000-game navigation test. Packaged updater, installer and embedded-player checks run before publication. Actual GPU frame pacing, physical controller feel and real-game focus handoff still need hands-on validation.
 
-Update from IMP, or extract the full ZIP and run Install IMP.ps1. User data is preserved. The integrated PS2 engine remains 2.8.2-imp.5.
+This release does not add an in-game overlay or extend the Home quick menu. User data is preserved. The PS2 engine remains 2.8.2-imp.5.
+
+Update from IMP, or extract the full ZIP and run Install IMP.ps1.
