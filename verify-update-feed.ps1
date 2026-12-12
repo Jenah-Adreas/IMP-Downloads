@@ -20,7 +20,7 @@ for ($attempt = 1; $attempt -le 3; $attempt++) {
         Copy-Item $output ./update-feed-result.json -Force
         $report = Get-Content $output -Raw | ConvertFrom-Json
         if ($process.ExitCode -eq 0 -and $report.ok -and $report.offer_probe_available) {
-            if ($report.version -ne '0.1.41') { throw 'Wrong app version was packaged' }
+            if ($report.version -ne '0.1.42') { throw 'Wrong app version was packaged' }
             if ($report.repository -ne 'Jenah-Adreas/IMP-Downloads') { throw 'Wrong update repository' }
             if ($report.feed_url -ne 'https://api.github.com/repos/Jenah-Adreas/IMP-Downloads/releases/latest') { throw 'Wrong update feed URL' }
             if (!$report.embedded_player) { throw 'The packaged app has no embedded player' }
