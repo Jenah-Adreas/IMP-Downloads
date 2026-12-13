@@ -4,7 +4,7 @@ on:
     branches: [publish/imp-v0.1.51]
 concurrency:
   group: publish-imp-v0.1.51
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -32,7 +32,6 @@ jobs:
             update-feed-result.json
             installer-verification.txt
   publish:
-    if: false
     needs: verify_windows
     runs-on: ubuntu-latest
     env:
