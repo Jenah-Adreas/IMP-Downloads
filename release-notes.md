@@ -1,13 +1,12 @@
-IMP 0.1.48 fixes fullscreen entry and improves switching back to windowed mode.
+IMP 0.1.49 brings the retro intro and advanced settings into the fullscreen experience.
 
-- The intro starts only after Windows reports a stable fullscreen viewport. Long resize frames cannot consume its timer before it becomes visible, and the opening click or held button cannot cancel it.
-- A clear IMP wordmark stays visible through the reveal. Reduced effects uses a brief, simple fade instead of removing the intro entirely.
-- Library-wide artwork preloading starts after the reveal rather than competing with the native resize.
-- Fullscreen and windowed return use a short reveal to hide intermediate viewport layouts.
-- Switching back parks the controller/session state instead of rebuilding it on the next entry. Fullscreen artwork is released in batches of eight rather than one large texture-destruction burst.
-- Thumbnail cache trimming is incremental, cache eviction sorts once instead of repeatedly scanning every entry, and the small desktop cover cache stays warm.
-- Desktop cover preparation pauses while fullscreen is active.
+- The entry animation uses a pixel IMP wordmark, phosphor glow, CRT scanlines, a terminal opening/ready prompt and segmented progress. Reduced effects keeps a simple reveal.
+- The launcher enforces its custom native window chrome before Windows restores styles, suppressing temporary captions, non-client paint and white background erase during fullscreen return.
+- Alt+F4 leaves fullscreen and returns to the windowed library. Repeated close events from the same held shortcut are suppressed. Windowed Alt+F4 and explicit Quit keep normal closing behavior.
+- Advanced game settings stay in fullscreen. Game, Launch, Artwork, Catalog and Extras use an Afterglow shell with readable forms, section navigation, save/cancel controls and controller focus.
+- Controller text entry opens the shared bottom keyboard and writes into the actual focused field. Mouse and physical keyboard input remain usable.
+- Provider artwork selection stays in the fullscreen flow. Name/launch/artwork changes retain Save/Cancel behavior; Catalog and Extras retain their immediate-save notice.
 
-93 Windows regression checks and installer recovery passed, including slow viewport changes, held opening input, actual rendered intro frames, rapid re-entry, batched artwork release and the desktop cover cache. Packaged app/update feed, installer recovery and embedded-player checks run before publication. Windows driver-level frame pacing and controller feel still require hands-on validation.
+108 Windows regression checks and installer recovery passed, including the real native frame policy on a hidden Windows window, close-request handling, all advanced settings sections and controller text entry. Packaged app/update feed, installer and embedded-player checks run before publication. Driver-level transition appearance still needs a hands-on Windows check.
 
 Update from IMP, or extract the full ZIP and run Install IMP.ps1. The PS2 engine remains 2.8.2-imp.5.
