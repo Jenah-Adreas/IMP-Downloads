@@ -33,7 +33,7 @@ New-Item -ItemType Directory -Force "$data/memcards" | Out-Null
 [IO.File]::WriteAllText("$data/memcards/test.ps2", 'preserve-existing-card')
 $session = @{
   protocol = 1; boot_bios = $true; game_id = 0; title = 'Launch test'; rom = "$root/game with spaces.iso"
-  global = @{ engine = @{ executable = "$root/engine.exe"; sha256 = (Get-FileHash "$root/engine.exe" -Algorithm SHA256).Hash.ToLowerInvariant(); version = '2.8.2-imp.5'; files = @{} }; bios = "$root/bios.bin"; data = $data; settings = @{} }
+  global = @{ engine = @{ executable = "$root/engine.exe"; sha256 = (Get-FileHash "$root/engine.exe" -Algorithm SHA256).Hash.ToLowerInvariant(); version = '2.8.2-imp.6'; files = @{} }; bios = "$root/bios.bin"; data = $data; settings = @{} }
   settings = @{ resolution = 3; fullscreen = $false }
 }
 $bridge = Join-Path $PSScriptRoot 'imp-ps2-player.exe'
@@ -67,3 +67,22 @@ foreach ($bios in @($true,$false)) {
   if ([IO.File]::ReadAllText("$data/memcards/test.ps2") -ne 'preserve-existing-card') { throw 'Existing memory card changed' }
 }
 Write-Host 'PASS: shipping bridge owns no window, waits for engine exit, passes BIOS/game/fullscreen arguments, enables integrated UI, preserves resolution and memory-card data, and configures the shared controller editor without altering mappings.'
+
+# AI-assisted: native renderer submits mappings through a windowless import bridge.
+$env:APPDATA = Join-Path $root 'isolated-roaming'
+$sessionPath = "$data/imp-controller-session.json"
+foreach ($gameOnly in @($false,$true)) {
+  $pad = @{ device = 'XInput-0'; deadzone = 18; bindings = @{ Cross = 'XInput-0/A'; Circle = 'XInput-0/B' } }
+  @{pad = $pad; game = $gameOnly} | ConvertTo-Json -Depth 10 | Set-Content "$root/controller-request.json" -Encoding utf8
+  $process = Start-Process $bridge -ArgumentList @('--import-controller-session',('"'+$sessionPath+'"'),('"'+"$root/controller-request.json"+'"')) -PassThru
+  if (!$process.WaitForExit(10000)) { $process.Kill(); throw 'Headless controller import timed out' }
+  if ($process.ExitCode -ne 0 -or $process.MainWindowHandle -ne 0) { throw 'Headless controller import failed or created a window' }
+  $saved = Get-Content $sessionPath -Raw | ConvertFrom-Json
+  $result = Get-Content "$data/imp-controller-result.json" -Raw | ConvertFrom-Json
+  if ($saved.settings.pad.deadzone -ne 18 -or $saved.settings.pad.bindings.Cross -ne 'XInput-0/A') { throw 'Native controller mapping not saved' }
+  if ($gameOnly -and $result.rom -ne $session.rom) { throw 'Game controller scope lost' }
+  if (!$gameOnly -and ($null -ne $result.rom -or $saved.global.settings.pad.deadzone -ne 18)) { throw 'Global controller scope lost' }
+}
+$queue = Join-Path $env:APPDATA 'Game Ledger/data/Emulation/PS2/controller-updates'
+if ((Get-ChildItem $queue -Filter '*.json').Count -ne 2) { throw 'Controller imports did not queue two scoped IMP updates' }
+Write-Host 'PASS: native controller saves are headless, preserve scope and queue app synchronization.'

@@ -1,10 +1,9 @@
-Polishes the fullscreen console experience and adds dependable mouse-wheel browsing in Library.
+Fullscreen refinement and native PS2 controller settings (AI-assisted)
 
-- Shared card lift, soft depth, immediate selection borders and anchored controller scrolling.
-- Artwork transitions between game cards and game details, including reverse travel on Back.
-- Gentler page, menu and search reveals; CRT stripes leave text and controls crisp.
-- Full-screen game artwork during launch, duplicate-launch protection and reliable focus/scroll restoration after playing.
-- Softer retro sound cues; confirmations take priority over navigation, with stale ticks discarded.
-- Mouse wheel scrolls the Library in both directions without hover scrolling or input leaking behind menus.
+- Sharp fullscreen cards, panels and controls with a quick phosphor selection trace.
+- Library fits two complete rows with separate upper/lower banner-colored ambient light.
+- Game pages use a larger wallpaper and an in-place raster reveal instead of a cover zoom.
+- Simpler Browse controls, unclipped Play/Install focus frame and profile opens at the top.
+- PS2 Controller settings stay inside the paused native player menu: device, deadzone, all 24 mappings, auto-configure and live test. Save applies live and syncs global/per-game mappings to IMP.
 
-Reduced effects remains supported. The PS2 player and engine binaries are unchanged.
+The PS2 component updates to 2.8.2-imp.6. Source, patches and GPL notices are included in its archive. No BIOS or games are bundled.
