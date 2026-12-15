@@ -33,7 +33,7 @@ New-Item -ItemType Directory -Force "$data/memcards" | Out-Null
 [IO.File]::WriteAllText("$data/memcards/test.ps2", 'preserve-existing-card')
 $session = @{
   protocol = 1; boot_bios = $true; game_id = 0; title = 'Launch test'; rom = "$root/game with spaces.iso"
-  global = @{ engine = @{ executable = "$root/engine.exe"; sha256 = (Get-FileHash "$root/engine.exe" -Algorithm SHA256).Hash.ToLowerInvariant(); version = '2.8.2-imp.6'; files = @{} }; bios = "$root/bios.bin"; data = $data; settings = @{} }
+  global = @{ engine = @{ executable = "$root/engine.exe"; sha256 = (Get-FileHash "$root/engine.exe" -Algorithm SHA256).Hash.ToLowerInvariant(); version = '2.8.2-imp.7'; files = @{} }; bios = "$root/bios.bin"; data = $data; settings = @{} }
   settings = @{ resolution = 3; fullscreen = $false }
 }
 $bridge = Join-Path $PSScriptRoot 'imp-ps2-player.exe'

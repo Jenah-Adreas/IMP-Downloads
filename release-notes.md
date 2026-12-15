@@ -1,9 +1,10 @@
-Fullscreen refinement and native PS2 controller settings (AI-assisted)
+Fullscreen selection fixes and usable native controller settings (AI-assisted)
 
-- Sharp fullscreen cards, panels and controls with a quick phosphor selection trace.
-- Library fits two complete rows with separate upper/lower banner-colored ambient light.
-- Game pages use a larger wallpaper and an in-place raster reveal instead of a cover zoom.
-- Simpler Browse controls, unclipped Play/Install focus frame and profile opens at the top.
-- PS2 Controller settings stay inside the paused native player menu: device, deadzone, all 24 mappings, auto-configure and live test. Save applies live and syncs global/per-game mappings to IMP.
+- Card-colored ambient light appears only around the selected Library card.
+- Opening or leaving a game page uses a brief signal-dropout dim pulse, without zooming or sliding artwork.
+- Play/Install receives focus on game-page entry and has a visible, unclipped selector frame.
+- PS2 controller settings use a compact responsive panel with explicit D-pad/arrow navigation, no scrolling traps and pinned Save/Back controls.
+- All 24 bindings are available in six short groups, with capture, clear, auto-configuration, device choice and deadzone adjustment. Global/game saves still apply live and sync to IMP.
+- Live Test uses raw stick/trigger readings. Face/shoulder/D-pad tests cannot activate form actions; hold B or press Escape to return to navigation.
 
-The PS2 component updates to 2.8.2-imp.6. Source, patches and GPL notices are included in its archive. No BIOS or games are bundled.
+Update the PS2 component to 2.8.2-imp.7 for the redesigned native settings. Matching engine source, patches and GPL notices are included in its archive. No BIOS or games are bundled.
